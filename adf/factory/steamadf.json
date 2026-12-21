@@ -3,13 +3,14 @@
 	"properties": {
 		"trustModeClaimForMi": {
 			"value": "Disabled",
-			"editable": true
+			"editable": true,
+			"isExplicitlySet": false
 		}
 	},
 	"location": "australiaeast",
 	"identity": {
 		"type": "SystemAssigned",
-		"principalId": "46707ea8-18fa-4ff6-b9ab-55e67aa914ef",
+		"principalId": "ba749e42-bc83-4a6a-b20e-a5ed9c16ecdb",
 		"tenantId": "1a7a4b2b-0e66-4ce2-b5cc-5916ccca0206"
 	}
 }
