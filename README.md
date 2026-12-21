@@ -109,6 +109,49 @@ Ao final da execução teremos os seguintes recursos cloud na Azure:
 <p align="left">
 </p>
 
+## Acessando Imagens Docker:
+
+### Hive
+
+`docker exec -it hive-server beeline -u "jdbc:hive2://localhost:10000/default"`
+
+`SHOW DATABASES`
+
+<img width="119" height="89" alt="image" src="https://github.com/user-attachments/assets/13aae845-69a7-488c-b256-66622c102da6" />
+
+`USE steam;`
+`SHOW TABLES;`
+
+<img width="101" height="73" alt="image" src="https://github.com/user-attachments/assets/4eba4dec-3fe5-42c8-9588-a4edd34c9ba8" />
+
+`SELECT * FROM steam_games LIMIT 1;`
+
+<img width="1213" height="70" alt="image" src="https://github.com/user-attachments/assets/2b7e6f23-6f30-401a-a3d9-4b18a4c60be8" />
+
+### Mongo
+
+`docker exec -it mongo mongosh -u fececa --authenticationDatabase admin -p`
+
+<img width="945" height="256" alt="image" src="https://github.com/user-attachments/assets/b45d188c-9c63-46df-8300-0aaa3b252b81" />
+
+`use steam`
+`show collections`
+`db.playtime.find().limit(1)`
+
+<img width="313" height="108" alt="image" src="https://github.com/user-attachments/assets/1cf2f4e9-55c3-4894-88c7-333b16e3f6dc" />
+
+`db.playtime.countDocuments({})`
+
+### Kafka
+
+`docker exec -it kafka1 kafka-topics --bootstrap-server kafka1:9092 --list`
+
+<img width="99" height="36" alt="image" src="https://github.com/user-attachments/assets/3e298750-975a-4da3-b2fd-91721e985f7e" />
+
+`docker exec -it kafka1 kafka-console-consumer --bootstrap-server kafka1:9092 --topic steam-games --from-beginning`
+
+`docker exec -it kafka1 kafka-console-consumer --bootstrap-server kafka1:9092 --topic steam-games --from-beginning`
+
 ## Configuração Manual:
 
 Para quea  criação de Volumes e External Tables estejam habilitadas, é necessário realizar a confgiuração do access conncetor do databricks.
