@@ -5,12 +5,12 @@
 		"annotations": [],
 		"type": "MongoDbV2",
 		"typeProperties": {
-			"connectionString": "mongodb://fececa:@localhost/?authSource=admin",
+			"connectionString": "mongodb://fececa:@localhost/steam?authSource=admin",
 			"database": "steam",
-			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiJmNGU0NmQyZS02YTM3LTRjNDUtOTBiZS01ZGMyZDY5MTU5YzAiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiI4MGVmZWU5YS1jMjI3LTRlMWItYTUzMS0zYzI0ODM5MTAwMmQiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
 		},
 		"connectVia": {
-			"referenceName": "IR-Hadoop-Lab",
+			"referenceName": "integrationRuntime1",
 			"type": "IntegrationRuntimeReference"
 		}
 	}
