@@ -15,17 +15,21 @@
 			"type": "secureString",
 			"metadata": "Cadeia de caracteres segura para 'accessToken' de 'AzureDatabricks'"
 		},
-		"AzureFunction_functionKey": {
+		"MongoDb1_connectionString": {
 			"type": "secureString",
-			"metadata": "Cadeia de caracteres segura para 'functionKey' de 'AzureFunction'"
+			"metadata": "Cadeia de caracteres segura para 'connectionString' de 'MongoDb1'"
+		},
+		"OdbcHive_connectionString": {
+			"type": "secureString",
+			"metadata": "Cadeia de caracteres segura para 'connectionString' de 'OdbcHive'"
 		},
 		"AzureDataLakeStorage_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://steamstorageaccount.dfs.core.windows.net/"
 		},
-		"AzureFunction_properties_typeProperties_functionAppUrl": {
+		"MongoDb1_properties_typeProperties_database": {
 			"type": "string",
-			"defaultValue": "https://appfuncsteam.azurewebsites.net"
+			"defaultValue": "steam"
 		},
 		"trigger_details_properties_typeProperties_scope": {
 			"type": "string",
@@ -68,14 +72,17 @@
 					"AzureDatabricks_accessToken": {
 						"value": "[parameters('AzureDatabricks_accessToken')]"
 					},
-					"AzureFunction_functionKey": {
-						"value": "[parameters('AzureFunction_functionKey')]"
+					"MongoDb1_connectionString": {
+						"value": "[parameters('MongoDb1_connectionString')]"
+					},
+					"OdbcHive_connectionString": {
+						"value": "[parameters('OdbcHive_connectionString')]"
 					},
 					"AzureDataLakeStorage_properties_typeProperties_url": {
 						"value": "[parameters('AzureDataLakeStorage_properties_typeProperties_url')]"
 					},
-					"AzureFunction_properties_typeProperties_functionAppUrl": {
-						"value": "[parameters('AzureFunction_properties_typeProperties_functionAppUrl')]"
+					"MongoDb1_properties_typeProperties_database": {
+						"value": "[parameters('MongoDb1_properties_typeProperties_database')]"
 					},
 					"triggermain_properties_typeProperties_scope": {
 						"value": "[parameters('triggermain_properties_typeProperties_scope')]"

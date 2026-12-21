@@ -15,17 +15,21 @@
 			"type": "secureString",
 			"metadata": "Cadeia de caracteres segura para 'accessToken' de 'AzureDatabricks'"
 		},
-		"AzureFunction_functionKey": {
+		"MongoDb1_connectionString": {
 			"type": "secureString",
-			"metadata": "Cadeia de caracteres segura para 'functionKey' de 'AzureFunction'"
+			"metadata": "Cadeia de caracteres segura para 'connectionString' de 'MongoDb1'"
+		},
+		"OdbcHive_connectionString": {
+			"type": "secureString",
+			"metadata": "Cadeia de caracteres segura para 'connectionString' de 'OdbcHive'"
 		},
 		"AzureDataLakeStorage_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://steamstorageaccount.dfs.core.windows.net/"
 		},
-		"AzureFunction_properties_typeProperties_functionAppUrl": {
+		"MongoDb1_properties_typeProperties_database": {
 			"type": "string",
-			"defaultValue": "https://appfuncsteam.azurewebsites.net"
+			"defaultValue": "steam"
 		},
 		"trigger_details_properties_typeProperties_scope": {
 			"type": "string",
@@ -254,6 +258,46 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/MongoDbV2Collection1')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "MongoDb1",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "MongoDbV2Collection",
+				"schema": [],
+				"typeProperties": {
+					"collection": "playtime"
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/MongoDb1')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/OdbcTable')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "OdbcHive",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "OdbcTable",
+				"schema": [],
+				"typeProperties": {
+					"tableName": "`steam`.`steam_games`"
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/OdbcHive')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/bronzedetails')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -429,22 +473,47 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/AzureFunction')]",
+			"name": "[concat(parameters('factoryName'), '/MongoDb1')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"annotations": [],
-				"type": "AzureFunction",
+				"type": "MongoDbV2",
 				"typeProperties": {
-					"functionAppUrl": "[parameters('AzureFunction_properties_typeProperties_functionAppUrl')]",
-					"authentication": "Anonymous",
-					"functionKey": {
-						"type": "SecureString",
-						"value": "[parameters('AzureFunction_functionKey')]"
-					}
+					"connectionString": "[parameters('MongoDb1_connectionString')]",
+					"database": "[parameters('MongoDb1_properties_typeProperties_database')]"
+				},
+				"connectVia": {
+					"referenceName": "IR-Hadoop-Lab",
+					"type": "IntegrationRuntimeReference"
 				}
 			},
-			"dependsOn": []
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/integrationRuntimes/IR-Hadoop-Lab')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/OdbcHive')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "Odbc",
+				"typeProperties": {
+					"connectionString": {
+						"type": "SecureString",
+						"value": "[parameters('OdbcHive_connectionString')]"
+					},
+					"authenticationType": "Anonymous"
+				},
+				"connectVia": {
+					"referenceName": "IR-Hadoop-Lab",
+					"type": "IntegrationRuntimeReference"
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/integrationRuntimes/IR-Hadoop-Lab')]"
+			]
 		},
 		{
 			"name": "[concat(parameters('factoryName'), '/trigger_details')]",
@@ -515,7 +584,37 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/Docker-MySQL')]",
+			"name": "[concat(parameters('factoryName'), '/triggermain')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "pipeline_steam",
+							"type": "PipelineReference"
+						},
+						"parameters": {}
+					}
+				],
+				"type": "BlobEventsTrigger",
+				"typeProperties": {
+					"blobPathBeginsWith": "/steam/blobs/bronze",
+					"ignoreEmptyBlobs": true,
+					"scope": "[parameters('triggermain_properties_typeProperties_scope')]",
+					"events": [
+						"Microsoft.Storage.BlobCreated"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/pipeline_steam')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/IR-Hadoop-Lab')]",
 			"type": "Microsoft.DataFactory/factories/integrationRuntimes",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -663,36 +762,6 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/inboundplaytime')]",
 				"[concat(variables('factoryId'), '/datasets/bronzeplaytime')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/triggermain')]",
-			"type": "Microsoft.DataFactory/factories/triggers",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"runtimeState": "Started",
-				"pipelines": [
-					{
-						"pipelineReference": {
-							"referenceName": "pipeline_steam",
-							"type": "PipelineReference"
-						},
-						"parameters": {}
-					}
-				],
-				"type": "BlobEventsTrigger",
-				"typeProperties": {
-					"blobPathBeginsWith": "/steam/blobs/bronze",
-					"ignoreEmptyBlobs": true,
-					"scope": "[parameters('triggermain_properties_typeProperties_scope')]",
-					"events": [
-						"Microsoft.Storage.BlobCreated"
-					]
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/pipeline_steam')]"
 			]
 		}
 	]
