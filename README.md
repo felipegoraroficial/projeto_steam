@@ -152,6 +152,14 @@ Ao final da execução teremos os seguintes recursos cloud na Azure:
 
 `docker exec -it kafka1 kafka-console-consumer --bootstrap-server kafka1:9092 --topic steam-games --from-beginning`
 
+## Configurando ADF:
+
+Autenticando no GitHub
+<img width="612" height="337" alt="image" src="https://github.com/user-attachments/assets/982cea88-62a2-4136-9cc3-8dd622389fa5" />
+
+<img width="612" height="588" alt="image" src="https://github.com/user-attachments/assets/dd67f03f-9813-4a8a-aad7-c8554f0e0a26" />
+
+
 ## Configuração Manual:
 
 Para quea  criação de Volumes e External Tables estejam habilitadas, é necessário realizar a confgiuração do access conncetor do databricks.
