@@ -3,28 +3,11 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "details",
-				"type": "WebActivity",
-				"dependsOn": [],
-				"policy": {
-					"timeout": "0.12:00:00",
-					"retry": 0,
-					"retryIntervalInSeconds": 30,
-					"secureOutput": false,
-					"secureInput": false
-				},
-				"userProperties": [],
-				"typeProperties": {
-					"method": "GET",
-					"url": "https://appfuncsteam.azurewebsites.net/api/details?name=details"
-				}
-			},
-			{
 				"name": "Ingesta-Incremental-details",
 				"type": "ExecuteDataFlow",
 				"dependsOn": [
 					{
-						"activity": "details",
+						"activity": "Copy Hive",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -39,19 +22,152 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"dataflow": {
-						"referenceName": "ingestao_incremental_details",
-						"type": "DataFlowReference"
-					},
 					"compute": {
 						"coreCount": 8,
 						"computeType": "General"
 					},
-					"traceLevel": "Fine",
-					"continuationSettings": {
-						"customizedCheckpointKey": "3c3acb56-c619-464b-9dce-14c843c7ef7f"
-					}
+					"traceLevel": "Fine"
 				}
+			},
+			{
+				"name": "Copy Hive",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "OdbcSource",
+						"queryTimeout": "02:00:00"
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings",
+							"copyBehavior": "FlattenHierarchy"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "steam_games.appid",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "steam_games.appid",
+									"type": "Int64",
+									"physicalType": "INT_64"
+								}
+							},
+							{
+								"source": {
+									"name": "steam_games.name",
+									"type": "String"
+								},
+								"sink": {
+									"name": "steam_games.name",
+									"type": "String",
+									"physicalType": "UTF8"
+								}
+							},
+							{
+								"source": {
+									"name": "steam_games.game_type",
+									"type": "String"
+								},
+								"sink": {
+									"name": "steam_games.game_type",
+									"type": "String",
+									"physicalType": "UTF8"
+								}
+							},
+							{
+								"source": {
+									"name": "steam_games.developers",
+									"type": "String"
+								},
+								"sink": {
+									"name": "steam_games.developers",
+									"type": "String",
+									"physicalType": "UTF8"
+								}
+							},
+							{
+								"source": {
+									"name": "steam_games.publishers",
+									"type": "String"
+								},
+								"sink": {
+									"name": "steam_games.publishers",
+									"type": "String",
+									"physicalType": "UTF8"
+								}
+							},
+							{
+								"source": {
+									"name": "steam_games.release_date",
+									"type": "String"
+								},
+								"sink": {
+									"name": "steam_games.release_date",
+									"type": "String",
+									"physicalType": "UTF8"
+								}
+							},
+							{
+								"source": {
+									"name": "steam_games.genres",
+									"type": "String"
+								},
+								"sink": {
+									"name": "steam_games.genres",
+									"type": "String",
+									"physicalType": "UTF8"
+								}
+							},
+							{
+								"source": {
+									"name": "steam_games.captured_at",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "steam_games.captured_at",
+									"type": "DateTime",
+									"physicalType": "INT_96"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "OdbcTable",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "bronzedetails",
+						"type": "DatasetReference"
+					}
+				]
 			}
 		],
 		"annotations": []
